@@ -1,40 +1,26 @@
-# UnsentLetters – Say What You Never Said
+# Unsent Letters (Express + static frontend)
 
-A platform where people write the letters they never sent — to lovers, family, enemies, teachers, the past, or themselves. Others can read these letters, filtered by emotion tags. No names. No logins required. Just truth.
+Write a letter you never intend to send and post it anonymously; read what other people left. A small Express server and three static HTML pages.
 
-## MVP v1 Features
+## What exists
 
-*   **📝 Anonymous Letter Post:** Users can write a letter with a selected emotion tag.
-*   **🔍 Browse Letters:** Public feed of all posts.
-*   **🏷️ Tag Filter:** Filter letters by tags.
+- `backend/server.js` - Express 5 app. `POST /api/letters` takes `{content, tag}` and returns the stored letter; `GET /api/letters` lists them. Letters live in a JavaScript array in memory, with an incrementing id and an ISO timestamp.
+- `frontend/` - plain HTML, CSS and JS: `index.html` to write, `post.html` to submit, `feed.html` to read.
+- `.devcontainer/devcontainer.json` for Codespaces.
 
-## Tech Stack (MVP)
+## Run it
 
-*   **Frontend:** HTML, TailwindCSS (via CDN), Vanilla JavaScript
-*   **Backend:** Node.js, Express
-*   **Database:** In-memory (for now)
-
-## Running the Project
-
-### Using GitHub Codespaces (Recommended)
-
-1.  Open this repository in a GitHub Codespace.
-2.  The `postCreateCommand` in `.devcontainer/devcontainer.json` should automatically run `npm install` in the `backend` directory.
-3.  To start the server, open a terminal in Codespaces and run:
-    ```bash
-    cd backend
-    node server.js
-    ```
-4.  The application will be available on the forwarded port (usually 3000).
-
-### Local Development
-
-1.  **Backend:**
-    *   Navigate to the `backend` directory: `cd backend`
-    *   Install dependencies: `npm install`
-    *   Start the server: `node server.js`
-    *   The backend API will be running on `http://localhost:3000`.
-2.  **Frontend:**
-    *   Open the HTML files (`frontend/index.html`, `frontend/post.html`, `frontend/feed.html`) directly in your web browser.
-    *   Ensure your browser can make requests to `http://localhost:3000` where the backend is running.
+```bash
+cd backend
+npm install
+npm start          # http://localhost:3000
 ```
+
+Serve `frontend/` with any static server (or open the files) and point the fetch calls at the backend.
+
+## What it does not do
+
+- No database. Every restart wipes every letter, and there is no moderation, rate limit or size limit beyond what the browser sends.
+- No accounts, so nothing can be edited or deleted after posting.
+- Three other repos in this account are versions of the same idea: [UnsentLetters](https://github.com/Bilal140202/UnsentLetters) and [whispered-words-archive](https://github.com/Bilal140202/whispered-words-archive) (React + Supabase), and [UnsentLetter](https://github.com/Bilal140202/UnsentLetter) (a plan with no code). This one is the Express version.
+- The default branch is `jules_wip_1707294779931153083`, not `main`. That is where the code lives.
